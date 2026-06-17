@@ -8,4 +8,74 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-maroon-50: #fdf2f4;
+    --color-maroon-100: #fce7eb;
+    --color-maroon-200: #f9d0d8;
+    --color-maroon-300: #f5a9b8;
+    --color-maroon-400: #ee7490;
+    --color-maroon-500: #e44f6e;
+    --color-maroon-600: #cc2d52;
+    --color-maroon-700: #ab1f41;
+    --color-maroon-800: #900038;
+    --color-maroon-900: #800020;
+    --color-maroon-950: #4a0013;
+}
+
+@layer utilities {
+    .gradient-maroon {
+        background: linear-gradient(135deg, #800020 0%, #4a0013 100%);
+    }
+    .text-gradient {
+        background: linear-gradient(135deg, #800020, #cc2d52);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(2deg); }
+    66% { transform: translateY(10px) rotate(-1deg); }
+}
+@keyframes float-delayed {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(3deg); }
+}
+@keyframes pulse-soft {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes scroll-indicator {
+    0%, 100% { transform: translateY(0); opacity: 0.8; }
+    50% { transform: translateY(8px); opacity: 0.4; }
+}
+@keyframes wa-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 8s ease-in-out infinite; }
+.animate-pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }
+.animate-scroll { animation: scroll-indicator 2s ease-in-out infinite; }
+.wa-pulse { animation: wa-pulse 2.5s infinite; }
+
+.insta-overlay {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.insta-item:hover .insta-overlay {
+    opacity: 1;
+}
+.insta-item:hover img {
+    transform: scale(1.08);
+}
+
+.filter-tab {
+    transition: all 0.3s ease;
+}
+.filter-tab.active {
+    background: linear-gradient(135deg, #800020 0%, #4a0013 100%);
+    color: white;
 }

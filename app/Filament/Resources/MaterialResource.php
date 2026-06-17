@@ -37,7 +37,7 @@ class MaterialResource extends Resource
                     ->numeric()
                     ->prefix('Rp')
                     ->required(),
-                FileUpload::make('image')->label('Foto Bahan')->image()->directory('materials'),
+                FileUpload::make('image')->label('Foto Bahan')->image()->disk('public')->directory('materials'),
                 TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
                 Textarea::make('description')->label('Deskripsi')->rows(3)->columnSpanFull(),
                 Toggle::make('is_active')->label('Aktif')->default(true),

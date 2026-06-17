@@ -33,7 +33,7 @@ class AboutSectionResource extends Resource
             Section::make()->schema([
                 TextInput::make('title')->label('Judul Section')->required(),
                 RichEditor::make('description')->label('Deskripsi')->required(),
-                FileUpload::make('image')->label('Foto')->image()->directory('about'),
+                FileUpload::make('image')->label('Foto')->image()->disk('public')->directory('about'),
                 TextInput::make('vision')->label('Visi'),
                 RichEditor::make('mission')->label('Misi'),
                 Toggle::make('is_active')->label('Aktif')->default(true),

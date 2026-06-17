@@ -22,7 +22,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <article class="lg:col-span-2">
                 @if($post->thumbnail)
-                <img src="{{ asset('storage/' . $post->thumbnail) }}" alt="{{ $post->title }}" class="w-full rounded-2xl mb-8 object-cover h-72">
+                <img src="{{ asset('uploads/' . $post->thumbnail) }}" alt="{{ $post->title }}" class="w-full rounded-2xl mb-8 object-cover h-72">
                 @endif
                 <div class="prose prose-lg max-w-none text-gray-700 prose-headings:text-gray-900 prose-a:text-maroon-900">
                     {!! $post->content !!}
@@ -51,7 +51,7 @@
                         @foreach($related as $item)
                         <a href="{{ route('blog.detail', $item->slug) }}" class="flex gap-4 group">
                             @if($item->thumbnail)
-                            <img src="{{ asset('storage/' . $item->thumbnail) }}" alt="{{ $item->title }}" class="w-20 h-16 rounded-xl object-cover flex-shrink-0">
+                            <img src="{{ asset('uploads/' . $item->thumbnail) }}" alt="{{ $item->title }}" class="w-20 h-16 rounded-xl object-cover flex-shrink-0">
                             @endif
                             <div>
                                 <h5 class="font-semibold text-gray-900 text-sm line-clamp-2 group-hover:text-maroon-900 transition-colors">{{ $item->title }}</h5>

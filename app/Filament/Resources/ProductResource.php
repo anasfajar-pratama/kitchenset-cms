@@ -7,7 +7,7 @@ use Filament\Schemas\Schema;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Section;
+use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -52,7 +52,7 @@ class ProductResource extends Resource
                     ])
                     ->searchable(),
                 RichEditor::make('description')->label('Deskripsi')->columnSpanFull(),
-                FileUpload::make('thumbnail')->label('Foto Utama')->image()->directory('products'),
+                FileUpload::make('thumbnail')->label('Foto Utama')->image()->disk('public')->directory('products'),
                 TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
                 Toggle::make('is_published')->label('Publish')->default(true)->columnSpanFull(),
             ]),
@@ -61,7 +61,7 @@ class ProductResource extends Resource
                     ->relationship()
                     ->label('Foto Gallery')
                     ->schema([
-                        FileUpload::make('image')->label('Foto')->image()->directory('products/gallery')->required(),
+                        FileUpload::make('image')->label('Foto')->image()->disk('public')->directory('products/gallery')->required(),
                         TextInput::make('caption')->label('Keterangan'),
                         TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
                     ])

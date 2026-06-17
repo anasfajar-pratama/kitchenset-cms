@@ -30,8 +30,8 @@ class SettingResource extends Resource
             Section::make('Identitas Perusahaan')->columns(2)->schema([
                 TextInput::make('company_name')->label('Nama Perusahaan')->required(),
                 TextInput::make('tagline')->label('Tagline'),
-                FileUpload::make('logo')->label('Logo')->image()->directory('settings'),
-                FileUpload::make('favicon')->label('Favicon')->image()->directory('settings'),
+                FileUpload::make('logo')->label('Logo')->image()->disk('public')->directory('settings'),
+                FileUpload::make('favicon')->label('Favicon')->image()->disk('public')->directory('settings'),
             ]),
             Section::make('Kontak')->columns(2)->schema([
                 Textarea::make('address')->label('Alamat')->rows(3)->columnSpanFull(),

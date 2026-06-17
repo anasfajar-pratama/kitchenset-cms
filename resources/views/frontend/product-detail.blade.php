@@ -16,12 +16,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div class="lg:col-span-2">
                 @if($product->thumbnail)
-                <img src="{{ asset('storage/' . $product->thumbnail) }}" alt="{{ $product->name }}" class="w-full rounded-2xl mb-6 object-cover h-80">
+                <img src="{{ asset('uploads/' . $product->thumbnail) }}" alt="{{ $product->name }}" class="w-full rounded-2xl mb-6 object-cover h-80">
                 @endif
                 @if($product->images->isNotEmpty())
                 <div class="grid grid-cols-3 gap-3 mb-6">
                     @foreach($product->images as $img)
-                    <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $product->name }}" class="rounded-xl w-full h-32 object-cover hover:scale-105 transition-transform cursor-pointer">
+                    <img src="{{ asset('uploads/' . $img->image) }}" alt="{{ $product->name }}" class="rounded-xl w-full h-32 object-cover hover:scale-105 transition-transform cursor-pointer">
                     @endforeach
                 </div>
                 @endif
@@ -59,7 +59,7 @@
                 <a href="{{ route('product.detail', $item->slug) }}" class="group bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all">
                     <div class="h-40 overflow-hidden">
                         @if($item->thumbnail)
-                            <img src="{{ asset('storage/' . $item->thumbnail) }}" alt="{{ $item->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                            <img src="{{ asset('uploads/' . $item->thumbnail) }}" alt="{{ $item->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
                         @else
                             <div class="w-full h-full gradient-maroon"></div>
                         @endif

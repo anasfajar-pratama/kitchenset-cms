@@ -52,7 +52,7 @@ class PostResource extends Resource
                     ->default('draft')
                     ->required(),
                 DateTimePicker::make('published_at')->label('Tanggal Publish'),
-                FileUpload::make('thumbnail')->label('Thumbnail')->image()->directory('blog'),
+                FileUpload::make('thumbnail')->label('Thumbnail')->image()->disk('public')->directory('blog'),
                 RichEditor::make('content')->label('Konten')->required()->columnSpanFull(),
             ]),
             Section::make('SEO')->columns(2)->schema([

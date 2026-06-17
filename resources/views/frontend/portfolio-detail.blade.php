@@ -19,12 +19,12 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div class="lg:col-span-2">
                 @if($portfolio->thumbnail)
-                <img src="{{ asset('storage/' . $portfolio->thumbnail) }}" alt="{{ $portfolio->name }}" class="w-full rounded-2xl mb-6 object-cover h-80">
+                <img src="{{ asset('uploads/' . $portfolio->thumbnail) }}" alt="{{ $portfolio->name }}" class="w-full rounded-2xl mb-6 object-cover h-80">
                 @endif
                 @if($portfolio->images->isNotEmpty())
                 <div class="grid grid-cols-2 gap-4 mb-6">
                     @foreach($portfolio->images as $img)
-                    <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $img->caption ?? $portfolio->name }}" class="rounded-xl w-full h-48 object-cover hover:scale-105 transition-transform cursor-pointer">
+                    <img src="{{ asset('uploads/' . $img->image) }}" alt="{{ $img->caption ?? $portfolio->name }}" class="rounded-xl w-full h-48 object-cover hover:scale-105 transition-transform cursor-pointer">
                     @endforeach
                 </div>
                 @endif

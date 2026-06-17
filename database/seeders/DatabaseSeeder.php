@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(ExampleDataSeeder::class);
+
         // Admin user
         User::create([
             'name'     => 'Admin',

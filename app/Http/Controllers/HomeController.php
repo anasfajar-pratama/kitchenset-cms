@@ -23,8 +23,46 @@ class HomeController extends Controller
         $portfolios  = Portfolio::where('is_published', true)->orderBy('sort_order')->take(6)->get();
         $posts       = Post::published()->latest('published_at')->take(3)->get();
 
+        $stats = [
+            ['value' => 500, 'suffix' => '+', 'label' => 'Proyek Selesai', 'icon' => 'cube'],
+            ['value' => 98, 'suffix' => '%', 'label' => 'Kepuasan Klien', 'icon' => 'heart'],
+            ['value' => 12, 'suffix' => '+', 'label' => 'Tahun Pengalaman', 'icon' => 'clock'],
+            ['value' => 25, 'suffix' => '+', 'label' => 'Designer Profesional', 'icon' => 'users'],
+        ];
+
+        $testimonials = [
+            [
+                'name' => 'Ibu Sarah Wijaya',
+                'position' => 'Pemilik Rumah, Jakarta',
+                'avatar' => 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
+                'rating' => 5,
+                'quote' => 'Hasil kitchen set-nya luar biasa! Tepat waktu, rapih, dan sesuai dengan desain yang diinginkan. Sangat merekomendasikan!',
+            ],
+            [
+                'name' => 'Pak Andi Pratama',
+                'position' => 'Pengusaha, Bandung',
+                'avatar' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+                'rating' => 5,
+                'quote' => 'Profesional dari awal sampai akhir. Konsultasi detail, pengerjaan cepat, dan hasilnya melebihi ekspektasi. Terima kasih tim!',
+            ],
+            [
+                'name' => 'Budi Santoso',
+                'position' => 'Arsitek, Surabaya',
+                'avatar' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+                'rating' => 5,
+                'quote' => 'Bekerja sama dengan tim KitchenSet sangat menyenangkan. Mereka paham betul kebutuhan klien dan memberikan solusi terbaik.',
+            ],
+            [
+                'name' => 'Dian Permata',
+                'position' => 'Ibu Rumah Tangga, Yogyakarta',
+                'avatar' => 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+                'rating' => 5,
+                'quote' => 'Dapur impian saya akhirnya terwujud! Kualitas material bagus, finishing rapi, dan harganya sesuai budget.',
+            ],
+        ];
+
         return view('frontend.home', compact(
-            'setting', 'heroes', 'about', 'advantages', 'products', 'portfolios', 'posts'
+            'setting', 'heroes', 'about', 'advantages', 'products', 'portfolios', 'posts', 'stats', 'testimonials'
         ));
     }
 

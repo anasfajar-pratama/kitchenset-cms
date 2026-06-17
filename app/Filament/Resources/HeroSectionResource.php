@@ -32,7 +32,7 @@ class HeroSectionResource extends Resource
             Section::make()->columns(2)->schema([
                 TextInput::make('title')->label('Judul Utama')->required()->columnSpanFull(),
                 TextInput::make('subtitle')->label('Sub Judul')->columnSpanFull(),
-                FileUpload::make('background_image')->label('Background Image')->image()->directory('hero')->columnSpanFull(),
+                FileUpload::make('background_image')->label('Background Image')->image()->disk('public')->directory('hero')->columnSpanFull(),
                 TextInput::make('cta_text')->label('Teks Tombol CTA'),
                 TextInput::make('cta_url')->label('URL Tombol CTA'),
                 TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),

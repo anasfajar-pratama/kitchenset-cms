@@ -55,7 +55,7 @@ class PortfolioResource extends Resource
                 TextInput::make('location')->label('Lokasi'),
                 DatePicker::make('completed_at')->label('Tanggal Selesai'),
                 RichEditor::make('description')->label('Deskripsi')->columnSpanFull(),
-                FileUpload::make('thumbnail')->label('Foto Utama')->image()->directory('portfolio'),
+                FileUpload::make('thumbnail')->label('Foto Utama')->image()->disk('public')->directory('portfolio'),
                 TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
                 Toggle::make('is_published')->label('Publish')->default(true)->columnSpanFull(),
             ]),
@@ -64,7 +64,7 @@ class PortfolioResource extends Resource
                     ->relationship()
                     ->label('Foto Gallery')
                     ->schema([
-                        FileUpload::make('image')->label('Foto')->image()->directory('portfolio/gallery')->required(),
+                        FileUpload::make('image')->label('Foto')->image()->disk('public')->directory('portfolio/gallery')->required(),
                         TextInput::make('caption')->label('Keterangan'),
                         TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
                     ])

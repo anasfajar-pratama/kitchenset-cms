@@ -5,7 +5,7 @@ use App\Filament\Resources\DesignResource\Pages;
 
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Section;
+use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -38,7 +38,7 @@ class DesignResource extends Resource
                     ->suffix('%')
                     ->default(0)
                     ->required(),
-                FileUpload::make('image')->label('Foto Desain')->image()->directory('designs'),
+                FileUpload::make('image')->label('Foto Desain')->image()->disk('public')->directory('designs'),
                 TextInput::make('sort_order')->label('Urutan')->numeric()->default(0),
                 Textarea::make('description')->label('Deskripsi')->rows(3)->columnSpanFull(),
                 Toggle::make('is_active')->label('Aktif')->default(true),
